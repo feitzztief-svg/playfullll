@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #4a2c40;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 35px 25px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(214, 51, 132, 0.25);
+            border: 3px solid #fff;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1, h2 {
+            font-family: 'Fredoka', sans-serif;
+            color: #d63384;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 60px;
+            align-items: center;
+        }
+
+        button {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff4b7d, #ff758c);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 75, 125, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.06);
+        }
+
+        .btn-runaway {
+            background: #e2e8f0;
+            color: #64748b;
+            position: relative;
+            transition: all 0.25s ease;
+        }
+
+        /* Page 2 Cute Cartoon Animations */
+        .cartoon-stage {
+            font-size: 4rem;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .bounce { animation: bounce 1.2s infinite ease-in-out; }
+        .wiggle { animation: wiggle 1.5s infinite ease-in-out; }
+        .spin-slow { animation: spin 4s infinite linear; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-12deg); }
+            50% { transform: rotate(12deg); }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Page 3 Password Input */
+        input[type="text"] {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            padding: 12px 20px;
+            border: 3px solid #ffb3c6;
+            border-radius: 50px;
+            text-align: center;
+            outline: none;
+            width: 80%;
+            margin-bottom: 15px;
+            color: #d63384;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff4b7d;
+        }
+
+        .error-msg {
+            color: #e11d48;
+            font-size: 0.95rem;
+            min-height: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Page 4 Jackpot Heart */
+        .beating-heart {
+            font-size: 6rem;
+            margin: 15px 0;
+            display: inline-block;
+            animation: heartbeat 0.9s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1.05); }
+            75% { transform: scale(1.25); }
+        }
+
+        /* Page 5 Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            border-radius: 18px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            padding: 10px;
+            box-shadow: 0 8px 18px rgba(255, 117, 140, 0.3);
+            transition: transform 0.3s, background 0.3s;
+            border: 3px solid #fff;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.revealed {
+            background: #fff0f5;
+            color: #d63384;
+            border: 3px solid #ff4b7d;
+        }
+
+        .card.chosen {
+            background: linear-gradient(135deg, #ffd700, #ffb703);
+            color: #4a2c40;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 183, 3, 0.5);
+        }
+
+        /* Page 6 Cat & Cups Shell Game */
+        .cat-dealer {
+            font-size: 4rem;
+            margin-bottom: 5px;
+        }
+
+        .cups-arena {
+            position: relative;
+            height: 140px;
+            width: 300px;
+            margin: 15px auto;
+        }
+
+        .cup-slot {
+            position: absolute;
+            width: 80px;
+            height: 110px;
+            top: 15px;
+            transition: left 0.35s ease-in-out;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .plastic-cup {
+            width: 68px;
+            height: 82px;
+            background: linear-gradient(180deg, #ff4d6d 0%, #c9184a 100%);
+            clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+            border-radius: 6px;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s ease;
+            box-shadow: inset 0 6px 0 rgba(255,255,255,0.4);
+        }
+
+        .cup-slot.lifted .plastic-cup {
+            transform: translateY(-45px) rotate(-8deg);
+        }
+
+        .ping-pong {
+            width: 26px;
+            height: 26px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #ffd166);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 6px;
+            z-index: 1;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .ping-pong.visible {
+            display: block;
+        }
+
+        /* Final Quote Box */
+        .final-quote {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.75rem;
+            color: #c9184a;
+            background: #fff0f5;
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px dashed #ff4b7d;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(255, 75, 125, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1: Beautiful Line + Yes / Broken No -->
+    <div id="page1" class="page active">
+        <h1>Hey You ✨</h1>
+        <p>"In a world full of ordinary moments, having a friend like you turns every single day into my favorite memory."</p>
+        <p style="font-size: 1rem; color: #888;">Ready to go on a tiny adventure?</p>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="goToPage(2)">Yes 💖</button>
+            <button id="noBtn1" class="btn-runaway" onmouseover="dodgeButton(this)" onclick="dodgeButton(this)">No 🙈</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Cute Gestures & Party Animations -->
+    <div id="page2" class="page">
+        <h1>Yay! Party Time! 🎉</h1>
+        <div class="cartoon-stage">
+            <span class="bounce">🧸</span>
+            <span class="wiggle">🥳</span>
+            <span class="bounce" style="animation-delay: 0.3s;">🐰</span>
+            <span class="spin-slow">✨</span>
+        </div>
+        <p>Sending you a million virtual high-fives, cute little dances, and endless good vibes! You deserve all the happiness today!</p>
+        <button class="btn-primary" onclick="goToPage(3)">Next ➡️</button>
+    </div>
+
+    <!-- PAGE 3: Secret Password ("cheesy") -->
+    <div id="page3" class="page">
+        <h1>🔐 Secret Vault</h1>
+        <p>Enter the secret password to unlock your mega jackpot!</p>
+        <input type="text" id="passwordInput" placeholder="Type password here..." autocomplete="off">
+        <div id="passwordError" class="error-msg"></div>
+        <button class="btn-primary" onclick="checkPassword()">Unlock Jackpot 🎰</button>
+    </div>
+
+    <!-- PAGE 4: Congratulations & Winning My Heart -->
+    <div id="page4" class="page">
+        <h1>🎊 CONGRATULATIONS! 🎊</h1>
+        <div class="beating-heart">❤️</div>
+        <h2>YOU WON THE JACKPOT!</h2>
+        <p>You officially unlocked and won <strong>MY ENTIRE HEART</strong>! (No refunds, no returns, it's yours forever!)</p>
+        <button class="btn-primary" onclick="goToPage(5)">Claim Bonus Reward ➡️</button>
+    </div>
+
+    <!-- PAGE 5: Pick 1 of 4 Cards -->
+    <div id="page5" class="page">
+        <h1>🃏 Pick One Card!</h1>
+        <p id="cardInstruction">Choose wisely! Tap one card to reveal your prize:</p>
+        <div class="cards-grid">
+            <div class="card" onclick="selectCard(0, this)">❓<br>Card 1</div>
+            <div class="card" onclick="selectCard(1, this)">❓<br>Card 2</div>
+            <div class="card" onclick="selectCard(2, this)">❓<br>Card 3</div>
+            <div class="card" onclick="selectCard(3, this)">❓<br>Card 4</div>
+        </div>
+        <div id="cardResultMsg" style="font-weight: 700; color: #d63384; margin-bottom: 15px;"></div>
+        <button id="page5NextBtn" class="btn-primary" style="display: none;" onclick="initCatGame()">Next Challenge 🐱➡️</button>
+    </div>
+
+    <!-- PAGE 6: Cat Shell Game (3 Plastic Glasses + Ping Pong Ball) -->
+    <div id="page6" class="page">
+        <div class="cat-dealer">🐱</div>
+        <h2>Kitty's Cup Challenge!</h2>
+        <p id="catStatus">Watch closely where the cat hides the ping pong ball...</p>
+        
+        <div class="cups-arena">
+            <div class="cup-slot" id="cup0" style="left: 15px;" onclick="guessCup(0)">
+                <div class="plastic-cup"></div>
+                <div class="ping-pong" id="ball0"></div>
+            </div>
+            <div class="cup-slot" id="cup1" style="left: 110px;" onclick="guessCup(1)">
+                <div class="plastic-cup"></div>
+                <div class="ping-pong" id="ball1"></div>
+            </div>
+            <div class="cup-slot" id="cup2" style="left: 205px;" onclick="guessCup(2)">
+                <div class="plastic-cup"></div>
+                <div class="ping-pong" id="ball2"></div>
+            </div>
+        </div>
+
+        <button id="page6NextBtn" class="btn-primary" style="display: none;" onclick="goToPage(7)">One Last Question ➡️</button>
+    </div>
+
+    <!-- PAGE 7: Pre-Final Question (Kiss to unveil vs Broken Skip) -->
+    <div id="page7" class="page">
+        <h1>🤫 Secret Confession</h1>
+        <p>Do you want to know what I truly think about you?</p>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="unveilFinalPage()">Kiss me to unveil 😘</button>
+            <button id="skipBtn" class="btn-runaway" onmouseover="dodgeButton(this)" onclick="dodgeButton(this)">Skip 🏃‍♀️</button>
+        </div>
+    </div>
+
+    <!-- PAGE 8: Final Celebration & Message -->
+    <div id="page8" class="page">
+        <h1>🥳✨💖✨🥳</h1>
+        <div class="final-quote">
+            "You're the best person I have ever met."
+        </div>
+        <p>Thank you for being you! 🌟</p>
+    </div>
+
+</div>
+
+<script>
+    // Navigation helper
+    function goToPage(pageNum) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageNum).classList.add('active');
+        
+        if (pageNum === 2 || pageNum === 4 || pageNum === 8) {
+            fireConfetti();
+        }
+    }
+
+    // Confetti Burst
+    function fireConfetti() {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }
+
+    // Dodging "No" and "Skip" buttons
+    function dodgeButton(btn) {
+        const x = (Math.random() - 0.5) * 220;
+        const y = (Math.random() - 0.5) * 140;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Page 3: Password Validation
+    function checkPassword() {
+        const val = document.getElementById('passwordInput').value.trim().toLowerCase();
+        const err = document.getElementById('passwordError');
+        if (val === 'cheesy') {
+            err.textContent = '';
+            goToPage(4);
+        } else {
+            err.textContent = '❌ Wrong password! Hint: Something extra "cheesy" 🧀';
+        }
+    }
+
+    // Allow Enter key on password input
+    document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') checkPassword();
+    });
+
+    // Page 5: 4 Cards Logic
+    const cardPrizes = [
+        "💋 A Kiss",
+        "🤗 A Warm Hug",
+        "🥰 Endless Cuddling",
+        "💰 A Million Dollars"
+    ];
+    let cardChosen = false;
+
+    function selectCard(index, element) {
+        if (cardChosen) return;
+        cardChosen = true;
+
+        const allCards = document.querySelectorAll('.card');
+        allCards.forEach((card, i) => {
+            card.classList.add('revealed');
+            card.innerHTML = cardPrizes[i];
+            if (i === index) {
+                card.classList.add('chosen');
+            }
+        });
+
+        document.getElementById('cardInstruction').textContent = "All cards revealed! Look what you won:";
+        document.getElementById('cardResultMsg').textContent = `🎉 You chose: ${cardPrizes[index]}! (Screenshot to claim!)`;
+        document.getElementById('page5NextBtn').style.display = 'inline-block';
+        fireConfetti();
+    }
+
+    // Page 6: Cat & 3 Plastic Cups Game
+    let ballCupIndex = 1; // Ball starts under middle cup
+    let canGuess = false;
+    const slotPositions = [15, 110, 205]; // Left px positions for 3 slots
+    let currentSlotOrder = [0, 1, 2]; // Maps cup ID to visual slot
+
+    function initCatGame() {
+        goToPage(6);
+        canGuess = false;
+        document.getElementById('page6NextBtn').style.display = 'none';
+        
+        // Reset cups and show ball under Cup 1
+        for (let i = 0; i < 3; i++) {
+            document.getElementById('cup' + i).classList.remove('lifted');
+            document.getElementById('ball' + i).classList.remove('visible');
+        }
+        document.getElementById('ball' + ballCupIndex).classList.add('visible');
+        document.getElementById('catStatus').textContent = "Look! The ball is under the middle cup! 👀";
+
+        // Lift cup to show ball
+        setTimeout(() => {
+            document.getElementById('cup' + ballCupIndex).classList.add('lifted');
+        }, 500);
+
+        // Lower cup and start messy shuffle
+        setTimeout(() => {
+            document.getElementById('cup' + ballCupIndex).classList.remove('lifted');
+            document.getElementById('catStatus').textContent = "Meow! Mixing them up... 🐾";
+            setTimeout(() => {
+                document.getElementById('ball' + ballCupIndex).classList.remove('visible');
+                shuffleCups(8); // 8 rapid swaps
+            }, 450);
+        }, 1800);
+    }
+
+    function shuffleCups(swapsLeft) {
+        if (swapsLeft <= 0) {
+            canGuess = true;
+            document.getElementById('catStatus').textContent = "Tap the glass hiding the ping pong ball! 🏓";
+            return;
+        }
+
+        // Pick two distinct cups to swap
+        let a = Math.floor(Math.random() * 3);
+        let b = (a + 1 + Math.floor(Math.random() * 2)) % 3;
+
+        // Swap their visual slots
+        let temp = currentSlotOrder[a];
+        currentSlotOrder[a] = currentSlotOrder[b];
+        currentSlotOrder[b] = temp;
+
+        document.getElementById('cup' + a).style.left = slotPositions[currentSlotOrder[a]] + 'px';
+        document.getElementById('cup' + b).style.left = slotPositions[currentSlotOrder[b]] + 'px';
+
+        setTimeout(() => shuffleCups(swapsLeft - 1), 380);
+    }
+
+    function guessCup(cupId) {
+        if (!canGuess) return;
+        canGuess = false;
+
+        // Reveal the ball under the actual cup and lift all cups
+        document.getElementById('ball' + ballCupIndex).classList.add('visible');
+        for (let i = 0; i < 3; i++) {
+            document.getElementById('cup' + i).classList.add('lifted');
+        }
+
+        if (cupId === ballCupIndex) {
+            document.getElementById('catStatus').textContent = "Purr-fect! You found the ping pong ball! 🐱🎉";
+            fireConfetti();
+        } else {
+            document.getElementById('catStatus').textContent = "Sneaky kitty! Here is where the ball was hiding! 🐱✨";
+        }
+
+        document.getElementById('page6NextBtn').style.display = 'inline-block';
+    }
+
+    // Page 7 -> Page 8 Celebration
+    function unveilFinalPage() {
+        goToPage(8);
+        // Extra celebration burst
+        setTimeout(fireConfetti, 400);
+        setTimeout(fireConfetti, 900);
+    }
+</script>
+
+</body>
+</html>
